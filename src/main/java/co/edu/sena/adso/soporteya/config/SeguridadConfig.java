@@ -64,7 +64,7 @@ public class SeguridadConfig {
     public SecurityFilterChain web(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(acceso -> acceso
-                .requestMatchers("/", "/login", "/registro", "/css/**", "/js/**", "/error").permitAll()
+                .requestMatchers("/", "/login", "/registro", "/css/**", "/js/**", "/favicon.ico", "/.well-known/**", "/error").permitAll()
                 .requestMatchers("/admin/**").hasRole("COORDINADOR")
                 .requestMatchers("/tablero/**", "/api/web/tablero/**").hasAnyRole("TECNICO", "COORDINADOR")
                 .anyRequest().authenticated())
